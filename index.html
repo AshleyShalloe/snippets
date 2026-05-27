@@ -10,7 +10,7 @@
         }
 
         body {
-            max-width: 700px;
+            max-width: 750px;
             margin: 0 auto;
         }
 
@@ -317,74 +317,74 @@ const logvalScaleConstant = 256/logvalmax
 }</pre>
     <h4>JS</h4>
     <pre>function generateScalebar(){
-// the number of zeros in the max value
-const maxZeroCount = Math.floor(Math.log10(Math.E**logvalmax))
+    // the number of zeros in the max value
+    const maxZeroCount = Math.floor(Math.log10(Math.E**logvalmax))
 
-var colourRecordsArray = []
+    var colourRecordsArray = []
 
-// loop through 1, 10, 100 etc.
-for (var i=0; i<=maxZeroCount; i++){
-    var order = 10**i
-    var orderColourIdx = Math.min(
-        Math.floor(
-            Math.log(order) * logvalScaleConstant
-        ), 255
-    )
-    var orderColour = viridis256[orderColourIdx]
-    // rescale idx from 0 to 1
-    colourRecordsArray.push([order, orderColour, (orderColourIdx+1)/256])
-}
+    // loop through 1, 10, 100 etc.
+    for (var i=0; i<=maxZeroCount; i++){
+        var order = 10**i
+        var orderColourIdx = Math.min(
+            Math.floor(
+                Math.log(order) * logvalScaleConstant
+            ), 255
+        )
+        var orderColour = viridis256[orderColourIdx]
+        // rescale idx from 0 to 1
+        colourRecordsArray.push([order, orderColour, (orderColourIdx+1)/256])
+    }
 
-// create SVG
-var tempScalebarContainerDiv = document.createElement("div")
-tempScalebarContainerDiv.id = "tempScalebarContainer"
-var tempSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-var tempRect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    // create SVG
+    var tempScalebarContainerDiv = document.createElement("div")
+    tempScalebarContainerDiv.id = "tempScalebarContainer"
+    var tempSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    var tempRect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
 
-// define viridis gradient
-tempSvg.innerHTML = `
-    &lt;defs&gt;
-    &lt;linearGradient id="viridisGradDef" x1="0%" x2="100%" y1="0%" y2="0%"&gt;
-        &lt;stop offset="0%" stop-color="#fde725" /&gt;
-        &lt;stop offset="50%" stop-color="#21908d" /&gt;
-        &lt;stop offset="100%" stop-color="#440154" /&gt;
-    &lt;/linearGradient&gt;
-    &lt;/defs&gt;
-`
+    // define viridis gradient
+    tempSvg.innerHTML = `
+        &lt;defs&gt;
+        &lt;linearGradient id="viridisGradDef" x1="0%" x2="100%" y1="0%" y2="0%"&gt;
+            &lt;stop offset="0%" stop-color="#fde725" /&gt;
+            &lt;stop offset="50%" stop-color="#21908d" /&gt;
+            &lt;stop offset="100%" stop-color="#440154" /&gt;
+        &lt;/linearGradient&gt;
+        &lt;/defs&gt;
+    `
 
-const rectWidth = 300
-const rectHeight = 10
-const totalHeight = 20
+    const rectWidth = 300
+    const rectHeight = 10
+    const totalHeight = 20
 
-tempSvg.setAttribute("viewBox", `0 0 ${rectWidth} ${totalHeight}`)
-tempSvg.id = "scalebarSvg"
-tempRect.setAttribute("x", 0)
-tempRect.setAttribute("y", 0)
-tempRect.setAttribute("width", rectWidth)
-tempRect.setAttribute("height", rectHeight)
-tempRect.setAttribute("fill", "url(#viridisGradDef)")
-tempSvg.append(tempRect)
+    tempSvg.setAttribute("viewBox", `0 0 ${rectWidth} ${totalHeight}`)
+    tempSvg.id = "scalebarSvg"
+    tempRect.setAttribute("x", 0)
+    tempRect.setAttribute("y", 0)
+    tempRect.setAttribute("width", rectWidth)
+    tempRect.setAttribute("height", rectHeight)
+    tempRect.setAttribute("fill", "url(#viridisGradDef)")
+    tempSvg.append(tempRect)
 
-colourRecordsArray.forEach(x => {
-    var tempTextElm = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "text"
-    );
-    var actualText = x[0]
-    var relativePosition = x[2]
-    tempTextElm.setAttribute("x", rectWidth * relativePosition)
-    tempTextElm.setAttribute("y", rectHeight + ((totalHeight-rectHeight)/2))
-    tempTextElm.textContent = x[0]
-    tempTextElm.fill = "black"
-    tempTextElm.setAttribute("text-anchor", "middle")
-    tempTextElm.setAttribute("font-size", 5)
-    tempSvg.append(tempTextElm)
-})
+    colourRecordsArray.forEach(x => {
+        var tempTextElm = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "text"
+        );
+        var actualText = x[0]
+        var relativePosition = x[2]
+        tempTextElm.setAttribute("x", rectWidth * relativePosition)
+        tempTextElm.setAttribute("y", rectHeight + ((totalHeight-rectHeight)/2))
+        tempTextElm.textContent = x[0]
+        tempTextElm.fill = "black"
+        tempTextElm.setAttribute("text-anchor", "middle")
+        tempTextElm.setAttribute("font-size", 5)
+        tempSvg.append(tempTextElm)
+    })
 
-tempScalebarContainerDiv.innerHTML = "&lt;div&gt;Scale (items)&lt;/div&gt;"
+    tempScalebarContainerDiv.innerHTML = "&lt;div&gt;Scale (items)&lt;/div&gt;"
 
-tempScalebarContainerDiv.append(tempSvg)
-document.body.append(tempScalebarContainerDiv)
+    tempScalebarContainerDiv.append(tempSvg)
+    document.body.append(tempScalebarContainerDiv)
 }
 
 generateScalebar()</pre>
