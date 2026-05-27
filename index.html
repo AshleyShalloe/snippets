@@ -91,29 +91,37 @@ conda env create -f environment.yml</pre>
     </div>
 
     <div class="card">
-        <h2>Python venv</h2>
-        <pre>python3 -m venv <myenvname></pre>
-    </div>
-
-    <div class="card">
-        <h2>Python boilerplate</h2>
+        <h2>Python</h2>
+        <h3>Boilerplate</h3>
         <pre>#!/usr/bin/env python3
 
 __version__ = "0.0.1"
 
 if __name__ == "__main__":</pre>
-    </div>
-
-    <div class="card">
-        <h2>Pathlib</h2>
+        <h3>Create venv</h3>
+        <pre>python3 -m venv <myenvname></pre>
+        <h3>Pathlib</h3>
         <pre>if not exists(local_working_directory):
     Path(local_working_directory).mkdir(parents=True, exist_ok=True)</pre>
+        <h3>Subprocess</h3>
+        <pre>res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+print(res.stdout)
+print(res.stderr)</pre>
     </div>
 
     <div class="card">
-        <h2>Make a tree</h2>
+        <h2>Phylogeny</h2>
+        <h3>Make a tree</h3>
         <pre>fasttreeMP -nt < merge.fas > out.treefile</pre>
         <pre>figtree -graphic PDF out.ctree out.pdf</pre>
+        <h3>Root tree</h3>
+        <pre>from Bio import Phylo
+
+tree = Phylo.read(inputTree, "newick")
+
+tree.root_with_outgroup(rootId)
+
+Phylo.write(tree, inputTree.replace("treefile", "rooted.treefile"), "newick")</pre>
     </div>
 
     <div class="card">
@@ -175,6 +183,7 @@ metadata.reflect(bind=conn)
     <div class="card">
         <h2>Jupyter</h2>
         <pre>jupyter nbconvert --to script notebook.ipynb</pre>
+        <pre>jupyter nbconvert --to notebook --execute</pre>
     </div>
 
     <div class="card">
@@ -234,6 +243,16 @@ def flatten_list_of_lists(input_list):
         <pre>&lt;link rel="stylesheet" href="whatever.css"&gt;</pre>
         <h3>Embedding JS</h3>
         <pre>&lt;script type="text/javascript" src="whatever.js"&gt;</script></pre>
+        <h3>CSS variables</h3>
+        <pre>:root {
+    --page-bg: white;
+    --page-fg: black;
+}
+
+.thing{
+    background: var(--page-bg);
+    color: var(--page-fg);
+}</pre>
     </div>
 
     <div class="card">
@@ -404,7 +423,8 @@ generateScalebar()</pre>
     </div>
 
     <div class="card">
-        <h3>Mermaid</h3>
+        <h2>Mermaid</h2>
+        <h3>Slightly involved flowchart</h3>
         <pre>flowchart-elk TD
 
 %% Ingest
@@ -417,7 +437,16 @@ subgraph ingest ["Ingest"]
 end
 
 10 --&gt; 20 --&gt; 30</pre>
-            
+        <h3>Symbols reference</h3>
+        <pre>A[("Database")]
+A[["Subproces"]]
+A(["Stadium"])
+A("Rounded Rectangle")
+A{"Rhombus"}
+A{{"Hexagon"}}
+A@{ shape: doc, label: "Document" }
+A@{ shape: docs, label: "Multiple documents" }
+A@{ shape: processes, label: "Multiple processes" }</pre>
     </div>
 </body>
 <script>
