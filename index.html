@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        html {
+            font-family: sans-serif;
+        }
+
+        body {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin-bottom: 2px;
+            margin-top: 5px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            border: 1px solid #999999;
+            border-radius: 10px;
+            margin: 10px;
+            box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.178);
+            background: #ffffffdb;
+        }
+
+        .card textarea {
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>Pandas options</h2>
+        <pre>pd.set_option('display.max_rows', None)
+pd.set_option('display.max_rows', 10)
+pd.set_option('display.max_colwidth', 0)
+pd.options.display.max_columns = 0
+pd.options.mode.copy_on_write = True</pre>
+    </div>
+
+    <div class="card">
+        <h2>tqdm</h2>
+        <pre>from tqdm import tqdm
+
+tqdm.pandas()
+
+df.progress_apply()
+
+for rec in (pbar := tqdm(input_records_list)):
+    pbar.set_description(f"Processing {rec}")
+</pre>
+    </div>
+    <div class="card">
+        <h2>Adhoc web server</h2>
+        <pre>python -m http.server</pre>
+        <pre>php -S 127.0.0.1:8000</pre>
+    </div>
+
+    <div class="card">
+        <h2>Conda</h2>
+        <pre>## Create named conda env
+conda create -n whatever python=3.10
+## Delete conda env
+conda remove -n ENV_NAME --all
+## Install env from yaml
+conda env create -f environment.yml</pre>
+    </div>
+
+    <div class="card">
+        <h2>Python venv</h2>
+        <pre>python3 -m venv <myenvname></pre>
+    </div>
+
+    <div class="card">
+        <h2>Python boilerplate</h2>
+        <pre>#!/usr/bin/env python3
+
+__version__ = "0.0.1"
+
+if __name__ == "__main__":</pre>
+    </div>
+
+    <div class="card">
+        <h2>Pathlib</h2>
+        <pre>if not exists(local_working_directory):
+    Path(local_working_directory).mkdir(parents=True, exist_ok=True)</pre>
+    </div>
+
+    <div class="card">
+        <h2>Make a tree</h2>
+        <pre>fasttreeMP -nt < merge.fas > out.treefile</pre>
+        <pre>figtree -graphic PDF out.ctree out.pdf</pre>
+    </div>
+
+    <div class="card">
+        <h2>Sqlalchemy</h2>
+        <h3>Compile a query for printing</h3>
+        <pre>query.compile(compile_kwargs={"literal_binds": True})</pre>
+        <h3>Build a postgres engine</h3>
+        <pre>import sqlalchemy
+from sqlalchemy import URL
+
+def get_db_conn():
+    return sqlalchemy.create_engine(
+        URL.create(
+            "postgresql+psycopg2",
+            username=username,
+            password=password,
+            host=host,
+            database=database,
+        )
+    )</pre>
+        <h3>Table reflection</h3>
+        <pre>from sqlalchemy import MetaData
+
+## create connection
+conn = get_db_conn()
+
+## reflect metadata
+metadata = MetaData()
+metadata.reflect(bind=conn)
+
+</div>
+
+    <div class="card">
+        <h2>Read fasta into a dataframe</h2>
+        <pre>aligned_df = pd.DataFrame.from_dict(
+    {
+        identifier: str(rec.seq)
+        for identifier, rec in SeqIO.to_dict(
+            SeqIO.parse(naive_msa_fas, "fasta")
+        ).items()
+    },
+    orient="index",
+    columns=["aligned_seq"],
+).reset_index()</pre>
+    </div>
+
+    <div class="card">
+        <h2>Bash stuff</h2>
+        <h3>Tar compress</h3>
+        <pre>tar czf whatever.tar.gz dirname</pre>
+        <h3>Untar</h3>
+        <pre>alias untar = "tar -xvf"</pre>
+        <h3>Find by file extension</h3>
+        <pre>find . -name '*.csv' -type f</pre>
+        <h3>Use column to align a TSV</h3>
+        <pre>column -t -s $'\t'</pre>
+    </div>
+
+    <div class="card">
+        <h2>Jupyter</h2>
+        <pre>jupyter nbconvert --to script notebook.ipynb</pre>
+    </div>
+
+    <div class="card">
+        <h2>Samtools</h2>
+        <pre>### index bam file to get a bai file
+samtools index sample.bam
+
+### gets the depth per position
+samtools depth sample.bam
+
+### stats per amplicon
+samtools ampliconstats primers.bed sample.bam
+
+### coverage histogram
+samtools coverage -m sample.bam 
+
+### pileup
+samtools mpileup sample.bam</pre>
+    </div>
+
+    <div class="card">
+        <h2>List stuff</h2>
+        <h3>List to sublists</h3>
+        <pre>## split list into list of lists of size n. Works on dataframes too
+def list_to_sublists(input_list, size):
+    return [input_list[x:x+size] for x in range(0, len(input_list), size)]</pre>
+        <h3>Flatten list of lists</h3>
+        <pre>import itertools
+
+def flatten_list_of_lists(input_list):
+    return list(itertools.chain(*input_list))</pre>
+    </div>
+
+    <div class="card">
+        <h2>Web stuff</h2>
+        <h3>Basic website template</h3>
+        <textarea rows="19">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;style&gt;
+        html{
+            font-family: sans-serif;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;/body&gt;
+&lt;script&gt;
+&lt;/script&gt;
+
+&lt;/html&gt;</textarea>
+    <h3>Embedding CSS</h3>
+    <pre>&lt;link rel="stylesheet" href="whatever.css"&gt;</pre>
+    <h3>Embedding JS</h3>
+    <pre>&lt;script type="text/javascript" src="whatever.js"&gt;</script></pre>
+</div>
+
+    <div class="card">
+        <h2>Viridis</h2>
+        <pre>const viridis256 = [
+    "#fde725","#fbe723","#f8e621","#f6e620","#f4e61e","#f1e51d","#efe51c","#ece51b",
+    "#eae51a","#e7e419","#e5e419","#e2e418","#dfe318","#dde318","#dae319","#d8e219",
+    "#d5e21a","#d2e21b","#d0e11c","#cde11d","#cae11f","#c8e020","#c5e021","#c2df23",
+    "#c0df25","#bddf26","#bade28","#b8de29","#b5de2b","#b2dd2d","#b0dd2f","#addc30",
+    "#aadc32","#a8db34","#a5db36","#a2da37","#a0da39","#9dd93b","#9bd93c","#98d83e",
+    "#95d840","#93d741","#90d743","#8ed645","#8bd646","#89d548","#86d549","#84d44b",
+    "#81d34d","#7fd34e","#7cd250","#7ad151","#77d153","#75d054","#73d056","#70cf57",
+    "#6ece58","#6ccd5a","#69cd5b","#67cc5c","#65cb5e","#63cb5f","#60ca60","#5ec962",
+    "#5cc863","#5ac864","#58c765","#56c667","#54c568","#52c569","#50c46a","#4ec36b",
+    "#4cc26c","#4ac16d","#48c16e","#46c06f","#44bf70","#42be71","#40bd72","#3fbc73",
+    "#3dbc74","#3bbb75","#3aba76","#38b977","#37b878","#35b779","#34b679","#32b67a",
+    "#31b57b","#2fb47c","#2eb37c","#2db27d","#2cb17e","#2ab07f","#29af7f","#28ae80",
+    "#27ad81","#26ad81","#25ac82","#25ab82","#24aa83","#23a983","#22a884","#22a785",
+    "#21a685","#21a585","#20a486","#20a386","#1fa287","#1fa187","#1fa188","#1fa088",
+    "#1f9f88","#1f9e89","#1e9d89","#1e9c89","#1e9b8a","#1f9a8a","#1f998a","#1f988b",
+    "#1f978b","#1f968b","#1f958b","#1f948c","#20938c","#20928c","#20928c","#21918c",
+    "#21908d","#218f8d","#218e8d","#228d8d","#228c8d","#228b8d","#238a8d","#23898e",
+    "#23888e","#24878e","#24868e","#25858e","#25848e","#25838e","#26828e","#26828e",
+    "#26818e","#27808e","#277f8e","#277e8e","#287d8e","#287c8e","#297b8e","#297a8e",
+    "#29798e","#2a788e","#2a778e","#2a768e","#2b758e","#2b748e","#2c738e","#2c728e",
+    "#2c718e","#2d718e","#2d708e","#2e6f8e","#2e6e8e","#2e6d8e","#2f6c8e","#2f6b8e",
+    "#306a8e","#30698e","#31688e","#31678e","#31668e","#32658e","#32648e","#33638d",
+    "#33628d","#34618d","#34608d","#355f8d","#355e8d","#365d8d","#365c8d","#375b8d",
+    "#375a8c","#38598c","#38588c","#39568c","#39558c","#3a548c","#3a538b","#3b528b",
+    "#3b518b","#3c508b","#3c4f8a","#3d4e8a","#3d4d8a","#3e4c8a","#3e4a89","#3e4989",
+    "#3f4889","#3f4788","#404688","#404588","#414487","#414287","#424186","#424086",
+    "#423f85","#433e85","#433d84","#443b84","#443a83","#443983","#453882","#453781",
+    "#453581","#463480","#46337f","#46327e","#46307e","#472f7d","#472e7c","#472d7b",
+    "#472c7a","#472a7a","#482979","#482878","#482677","#482576","#482475","#482374",
+    "#482173","#482071","#481f70","#481d6f","#481c6e","#481b6d","#481a6c","#48186a",
+    "#481769","#481668","#481467","#471365","#471164","#471063","#470e61","#470d60",
+    "#460b5e","#460a5d","#46085c","#46075a","#450559","#450457","#440256","#440154"
+]</pre>
+            <h3>Log scale colour a table</h3>
+            <pre>'use strict'
+const mainTableElm = document.getElementById("mainTable");
+
+var logvalmax = 0
+var logvalmin = 0
+
+// calculate the log value for each cell
+;[...mainTableElm.querySelectorAll("td")].forEach(x => {
+    var tempval = parseInt(x.innerText)
+    var templogval = Math.log(tempval)
+    x.logval = templogval
+    
+    if (templogval > logvalmax){
+        logvalmax = templogval
+    }
+})
+
+// now we know the max value
+// we can use this to scale our colours
+const logvalScaleConstant = 256/logvalmax
+
+// calculate and apply colours
+;[...mainTableElm.querySelectorAll("td")].forEach(x => {
+    var tempval = parseInt(x.innerText)
+    var templogval = x.logval
+    var tempColIdx = Math.min(Math.floor(templogval * logvalScaleConstant), 255)
+    var tempColour = viridis256[tempColIdx]
+    
+    // use viridis if >0 else grey
+    x.style.background = templogval >= 0 ? tempColour : "#f1f1f1"
+    
+    // use grey text if 0
+    if (!tempval){
+        x.style.color = "#f1f1f1"
+    }
+    
+    // use white text if > 100
+    if (tempColIdx > 100){
+        x.style.color = "white"
+    }
+})</pre>
+    <h3>Add log scalebar</h3>
+    <h4>CSS</h4>
+    <pre>#scalebarSvg{
+    width: 900px;
+    margin: 5px;
+}
+#tempScalebarContainer{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 10px;
+}</pre>
+    <h4>JS</h4>
+    <pre>function generateScalebar(){
+// the number of zeros in the max value
+const maxZeroCount = Math.floor(Math.log10(Math.E**logvalmax))
+
+var colourRecordsArray = []
+
+// loop through 1, 10, 100 etc.
+for (var i=0; i<=maxZeroCount; i++){
+    var order = 10**i
+    var orderColourIdx = Math.min(
+        Math.floor(
+            Math.log(order) * logvalScaleConstant
+        ), 255
+    )
+    var orderColour = viridis256[orderColourIdx]
+    // rescale idx from 0 to 1
+    colourRecordsArray.push([order, orderColour, (orderColourIdx+1)/256])
+}
+
+// create SVG
+var tempScalebarContainerDiv = document.createElement("div")
+tempScalebarContainerDiv.id = "tempScalebarContainer"
+var tempSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+var tempRect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+
+// define viridis gradient
+tempSvg.innerHTML = `
+    &lt;defs&gt;
+    &lt;linearGradient id="viridisGradDef" x1="0%" x2="100%" y1="0%" y2="0%"&gt;
+        &lt;stop offset="0%" stop-color="#fde725" /&gt;
+        &lt;stop offset="50%" stop-color="#21908d" /&gt;
+        &lt;stop offset="100%" stop-color="#440154" /&gt;
+    &lt;/linearGradient&gt;
+    &lt;/defs&gt;
+`
+
+const rectWidth = 300
+const rectHeight = 10
+const totalHeight = 20
+
+tempSvg.setAttribute("viewBox", `0 0 ${rectWidth} ${totalHeight}`)
+tempSvg.id = "scalebarSvg"
+tempRect.setAttribute("x", 0)
+tempRect.setAttribute("y", 0)
+tempRect.setAttribute("width", rectWidth)
+tempRect.setAttribute("height", rectHeight)
+tempRect.setAttribute("fill", "url(#viridisGradDef)")
+tempSvg.append(tempRect)
+
+colourRecordsArray.forEach(x => {
+    var tempTextElm = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "text"
+    );
+    var actualText = x[0]
+    var relativePosition = x[2]
+    tempTextElm.setAttribute("x", rectWidth * relativePosition)
+    tempTextElm.setAttribute("y", rectHeight + ((totalHeight-rectHeight)/2))
+    tempTextElm.textContent = x[0]
+    tempTextElm.fill = "black"
+    tempTextElm.setAttribute("text-anchor", "middle")
+    tempTextElm.setAttribute("font-size", 5)
+    tempSvg.append(tempTextElm)
+})
+
+tempScalebarContainerDiv.innerHTML = "&lt;div&gt;Scale (items)&lt;/div&gt;"
+
+tempScalebarContainerDiv.append(tempSvg)
+document.body.append(tempScalebarContainerDiv)
+}
+
+generateScalebar()</pre>
+        </div>
+</body>
+<script>
+</script>
+
+</html>
