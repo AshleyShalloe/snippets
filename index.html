@@ -16,9 +16,11 @@
 
         h1,
         h2,
-        h3 {
+        h3,
+        h4 {
             margin-bottom: 2px;
             margin-top: 5px;
+            border-bottom: 1px solid grey;
         }
 
         .card {
@@ -34,6 +36,17 @@
 
         .card textarea {
             padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background: #f1f1f1;
+            border: unset;
+        }
+
+        .card pre {
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 5px;
         }
     </style>
 </head>
@@ -217,11 +230,11 @@ def flatten_list_of_lists(input_list):
 &lt;/script&gt;
 
 &lt;/html&gt;</textarea>
-    <h3>Embedding CSS</h3>
-    <pre>&lt;link rel="stylesheet" href="whatever.css"&gt;</pre>
-    <h3>Embedding JS</h3>
-    <pre>&lt;script type="text/javascript" src="whatever.js"&gt;</script></pre>
-</div>
+        <h3>Embedding CSS</h3>
+        <pre>&lt;link rel="stylesheet" href="whatever.css"&gt;</pre>
+        <h3>Embedding JS</h3>
+        <pre>&lt;script type="text/javascript" src="whatever.js"&gt;</script></pre>
+    </div>
 
     <div class="card">
         <h2>Viridis</h2>
@@ -259,8 +272,8 @@ def flatten_list_of_lists(input_list):
     "#481769","#481668","#481467","#471365","#471164","#471063","#470e61","#470d60",
     "#460b5e","#460a5d","#46085c","#46075a","#450559","#450457","#440256","#440154"
 ]</pre>
-            <h3>Log scale colour a table</h3>
-            <pre>'use strict'
+        <h3>Log scale colour a table</h3>
+        <pre>'use strict'
 const mainTableElm = document.getElementById("mainTable");
 
 var logvalmax = 0
@@ -301,9 +314,9 @@ const logvalScaleConstant = 256/logvalmax
         x.style.color = "white"
     }
 })</pre>
-    <h3>Add log scalebar</h3>
-    <h4>CSS</h4>
-    <pre>#scalebarSvg{
+        <h3>Add log scalebar</h3>
+        <h4>CSS</h4>
+        <pre>#scalebarSvg{
     width: 900px;
     margin: 5px;
 }
@@ -315,8 +328,8 @@ const logvalScaleConstant = 256/logvalmax
     flex-direction: column;
     padding: 10px;
 }</pre>
-    <h4>JS</h4>
-    <pre>function generateScalebar(){
+        <h4>JS</h4>
+        <pre>function generateScalebar(){
     // the number of zeros in the max value
     const maxZeroCount = Math.floor(Math.log10(Math.E**logvalmax))
 
@@ -388,7 +401,24 @@ const logvalScaleConstant = 256/logvalmax
 }
 
 generateScalebar()</pre>
-        </div>
+    </div>
+
+    <div class="card">
+        <h3>Mermaid</h3>
+        <pre>flowchart-elk TD
+
+%% Ingest
+subgraph ingest ["Ingest"]
+    10(["Ingest"])
+    subgraph Extract
+        20["Extract"]
+        30["Process"]
+    end
+end
+
+10 --&gt; 20 --&gt; 30</pre>
+            
+    </div>
 </body>
 <script>
 </script>
