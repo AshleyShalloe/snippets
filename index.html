@@ -12,6 +12,7 @@
         body {
             max-width: 750px;
             margin: 0 auto;
+            background: #6c4b7c;
         }
 
         h1,
@@ -39,14 +40,41 @@
             margin-top: 10px;
             margin-bottom: 10px;
             border-radius: 5px;
-            background: #f1f1f1;
             border: unset;
         }
 
         .card pre {
-            background: #f1f1f1;
             padding: 10px;
             border-radius: 5px;
+        }
+
+        .card textarea,
+        .card pre {
+            background: white;
+            box-shadow: 0px 0px 5px #00000030;
+        }
+
+        @keyframes riseUp {
+            from {
+                margin-bottom: 0%;
+                opacity: 0%;
+            }
+
+            to {
+                margin-bottom: 100%;
+                opacity: 100%;
+            }
+        }
+
+        .decorationCircle {
+            border: 2px solid white;
+            border-radius: 100%;
+            position: fixed;
+            z-index: -1;
+            animation-name: riseUp;
+            animation-duration: 15s;
+            animation-iteration-count: infinite;
+            background: #ffffff0d;
         }
     </style>
 </head>
@@ -450,6 +478,32 @@ A@{ shape: processes, label: "Multiple processes" }</pre>
     </div>
 </body>
 <script>
+    'use strict'
+    function decorateBackground() {
+        var tempElm = document.createElement("div")
+        var randomSizePx = Math.floor(100 * Math.random())
+        var randomXPosPct = 100 * Math.random()
+        var randomYPosPct = 100 * Math.random()
+        var randomXOffset = Math.random() * randomSizePx * (Math.random() > 0.5 ? 1 : -1)
+        var randomYOffset = Math.random() * randomSizePx * (Math.random() > 0.5 ? 1 : -1)
+
+        tempElm.classList.add("decorationCircle")
+        tempElm.style.width = `${randomSizePx}px`
+        tempElm.style.height = `${randomSizePx}px`
+        tempElm.style.left = `calc(${randomXPosPct}% + ${randomXOffset}px)`
+        tempElm.style.bottom = `calc(${randomYPosPct}% + ${randomYOffset}px)`
+
+        document.body.append(tempElm)
+    }
+
+    // init
+    function init() {
+        for (var i = 0; i < 100; i++) {
+            setTimeout(decorateBackground, Math.random() * 10000)
+        }
+    }
+
+    init();
 </script>
 
 </html>
